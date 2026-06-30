@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Security Toolkit</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav>
+        <div class="logo">
+            ⚡ Cyber Security Toolkit
+        </div>
+        <ul>
+            <li><a href="#">🏠 Home</a></li>
+            <li><a href="#tools">🛠 Tools</a></li>
+            <li><a href="#about">📖 About</a></li>
+        </ul>
+    </nav>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge">🚀 NEXT-GEN UTILITY PLATFORM</div>
+            <h1>🛡 Cyber Security Toolkit</h1>
+            <p>
+                Protect yourself from online threats using simple cyber security tools.
+                Analyze passwords, suspicious URLs, phishing emails, scam messages and check your cyber safety score instantly.
+            </p>
+        </div>
+    </section>
+
+    <!-- ================= TOOL CARDS ================= -->
+    <section class="tools" id="tools">
+        <h2>🛠 Security Analysis Tools</h2>
+        <div class="tool-grid">
+            <div class="card" onclick="showTool('password')">
+                <div class="icon-box"><i class="fa-solid fa-lock"></i></div>
+                <h3>🔐 Password Analyzer</h3>
+                <p>Check whether your password is Strong or Weak.</p>
+            </div>
+
+            <div class="card" onclick="showTool('url')">
+                <div class="icon-box"><i class="fa-solid fa-link"></i></div>
+                <h3>🌐 URL Safety Checker</h3>
+                <p>Check whether a website URL looks safe.</p>
+            </div>
+
+            <div class="card" onclick="showTool('email')">
+                <div class="icon-box"><i class="fa-solid fa-envelope"></i></div>
+                <h3>📧 Email Scam Detector</h3>
+                <p>Detect phishing emails using common scam indicators.</p>
+            </div>
+
+            <div class="card" onclick="showTool('message')">
+                <div class="icon-box"><i class="fa-solid fa-comment"></i></div>
+                <h3>💬 Scam Message Checker</h3>
+                <p>Analyze suspicious SMS or WhatsApp messages.</p>
+            </div>
+
+            <div class="card" onclick="showTool('risk')">
+                <div class="icon-box"><i class="fa-solid fa-chart-line"></i></div>
+                <h3>📊 Cyber Risk Calculator</h3>
+                <p>Know your cyber awareness score.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ASYMMETRIC COMMAND DASHBOARD ================= -->
+    <section class="analysis">
+        <div class="dashboard-deck">
+            
+            <!-- Left Execution Block (Wider 60% Space) -->
+            <div class="deck-main-input">
+                <div class="deck-bar">
+                    <span class="indicator-dot"></span>
+                    <h4>📥 ACTIVE TOOL WORKSPACE</h4>
+                </div>
+                
+                <div id="defaultMessage" class="empty-state">
+                    <i class="fa-solid fa-circle-nodes"></i>
+                    <h3>No Module Engaged 📥</h3>
+                    <p>Please select an assessment tool from the grid links above to activate the live parameter compiler.</p>
+                </div>
+
+                <!-- PASSWORD -->
+                <div id="password" class="tool-section">
+                    <h2>🔐 Password Analyzer</h2>
+                    <p class="tool-desc">Test authorization strings against structural entropy vulnerability rules.</p>
+                    <label>🔑 Secret Key String Input</label>
+                    <input type="password" id="passwordInput" placeholder="Type or paste your password string here...">
+                    <button onclick="analyzePassword()">⚡ Initialize Threat Scan</button>
+                </div>
+
+                <!-- URL -->
+                <div id="url" class="tool-section">
+                    <h2>🌐 URL Safety Checker</h2>
+                    <p class="tool-desc">Audit communication protocols, structural character counts, and risky route patterns.</p>
+                    <label>🔗 Endpoint Address Link</label>
+                    <input type="text" id="urlInput" placeholder="Enter full domain URL address here...">
+                    <button onclick="analyzeURL()">⚡ Initialize Threat Scan</button>
+                </div>
+
+                <!-- EMAIL -->
+                <div id="email" class="tool-section">
+                    <h2>📧 Email Scam Detector</h2>
+                    <p class="tool-desc">Deconstruct suspect string frames for manipulative phishing anchors.</p>
+                    <label>📝 Full Email Copy Text Payload</label>
+                    <textarea id="emailInput" placeholder="Paste structural body text content of the email here..."></textarea>
+                    <button onclick="analyzeEmail()">⚡ Initialize Threat Scan</button>
+                </div>
+
+                <!-- MESSAGE -->
+                <div id="message" class="tool-section">
+                    <h2>💬 Scam Message Checker</h2>
+                    <p class="tool-desc">Examines short SMS texts or chat room messages for emergency prize money bait.</p>
+                    <label>💬 Raw Message Text Block</label>
+                    <textarea id="messageInput" placeholder="Paste incoming text alert or WhatsApp message copy..."></textarea>
+                    <button onclick="analyzeMessage()">⚡ Initialize Threat Scan</button>
+                </div>
+
+                <!-- RISK -->
+                <div id="risk" class="tool-section">
+                    <h2>📊 Cyber Risk Calculator</h2>
+                    <p class="tool-desc">Complete user behavior checkmarks to compile an operational vulnerability index.</p>
+                    
+                    <div class="input-row">
+                        <label>🔑 Do you use the same password everywhere?</label>
+                        <select id="q1">
+                            <option>No</option>
+                            <option>Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="input-row">
+                        <label>🔒 Do you use Two-Factor Authentication (2FA)?</label>
+                        <select id="q2">
+                            <option>Yes</option>
+                            <option>No</option>
+                        </select>
+                    </div>
+
+                    <div class="input-row">
+                        <label>⚠️ Do you click unknown links?</label>
+                        <select id="q3">
+                            <option>No</option>
+                            <option>Yes</option>
+                        </select>
+                    </div>
+                    <button onclick="calculateRisk()">⚡ Run Posture Check</button>
+                </div>
+            </div>
+
+            <!-- Right Diagnostic Deck (40% Floating Sidebar) -->
+            <div class="deck-sidebar-output">
+                <div class="deck-bar accent">
+                    <span class="indicator-dot glow"></span>
+                    <h4>🖥️ OUTPUT HUB REPORT</h4>
+                </div>
+                
+                <div id="resultPlaceholder" class="sidebar-placeholder">
+                    <i class="fa-solid fa-gauge"></i>
+                    <h3>System Awaiting Data 📡</h3>
+                    <p>Launch an execution sweep on the left terminal deck to review interactive safety indicators here.</p>
+                </div>
+                
+                <!-- Result Stream Nodes -->
+                <div id="passwordResult" class="result"></div>
+                <div id="urlResult" class="result"></div>
+                <div id="emailResult" class="result"></div>
+                <div id="messageResult" class="result"></div>
+                <div id="riskResult" class="result"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="about">
+        <div class="about-card">
+            <h2>📖 About This Project</h2>
+            <p>
+                Cyber Security Toolkit is a web-based application developed as part of the Palo Alto Cybersecurity Virtual Internship.
+                It helps users analyze passwords, detect phishing emails, identify suspicious website URLs, recognize scam messages and calculate their cyber security awareness score using simple rule-based analysis.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        🛡️ 2026 Cyber Security Toolkit | Built for AICTE - EduSkills Palo Alto Cybersecurity Internship
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
